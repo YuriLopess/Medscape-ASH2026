@@ -213,3 +213,16 @@
   .front-disclosure { animation: enter-fade .8s .9s ease-out both; }
   .front-arcs { animation: enter-wipe-down 1.8s .5s cubic-bezier(.55, 0, .2, 1) both; }
 }
+
+/* Computador (revisão de 07/12/2026): com nome do especialista e pergunta, a lista ficou mais alta e a capa grande
+   esticava junto (min-height: 100%), ampliando a foto. A capa agora tem proporção própria, alinhada ao alto, e a lista
+   fica mais compacta: miniatura menor, pergunta em duas linhas e "Em breve · Conteúdo patrocinado" numa linha só */
+@media (min-width: 1001px) {
+  .fv-grid { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); align-items: start; }
+  .fv-feature { min-height: 0; aspect-ratio: 5 / 4; }
+  .fv-row { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); gap: 20px; padding-block: 18px; }
+  .fv-row-title { font-size: 17px; }
+  .fv .fv-row-text { -webkit-line-clamp: 2; }
+  .fv-row .fv-meta { flex-direction: row; align-items: center; gap: 4px 0; }
+  .fv-row .fv-meta > span + span::before { content: '·'; }
+}
