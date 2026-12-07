@@ -4,7 +4,7 @@ Site em **React 18 + Vite** (JSX, Tailwind em partes), com rotas por hash (`#/te
 FTP no servidor da Medscape.
 
 O site fica atrás de cadastro/login de profissional de saúde (mesmo backend do HPN Eu Existo e do Opella
-Hub: PHP puro com MariaDB). `tools/deploy.sh` publica com login por padrão;
+Hub: PHP puro com MariaDB), no ar em https://ash-2026.medscapegrupo.com desde 04/12/2026. `tools/deploy.sh` publica com login por padrão;
 `npm run dev`/`npm run build` geram o site aberto (sem login), útil para trabalhar no conteúdo.
 
 ```bash
@@ -17,7 +17,7 @@ npm run build:login    # gera dist/ com login: front + backend PHP + .htaccess
 
 ## Páginas
 
-- **Home** (`#/`): banner, Destaques da cobertura (`#destaques`: um vídeo grande e três menores) e Apoiadores.
+- **Home** (`#/`): banner, Destaques da cobertura (`#destaques`: um vídeo grande e três menores). A seção de Apoiadores foi retirada.
 - **Vídeo** (`#/videos/<slug>`): vídeo e "Sobre o vídeo"; na lateral, compartilhamento (e-mail e WhatsApp), ficha e o botão da transcrição em PDF.
 - **Pós-ASH** (`#/pos-ash`): mesma página, com "Conteúdo disponível após o congresso." até o vídeo entrar.
 
@@ -130,8 +130,8 @@ build é enviado à VPS e o lftp espelha de lá. As senhas do FTP ficam só em `
 (chmod 600; formato no cabeçalho do script):
 
 ```bash
-SITE_URL=https://ENDERECO-DO-SITE/ VPS=root@179.236.232.166 VPS_KEY=~/.ssh/hpn_deploy bash tools/deploy.sh --dry-run   # simula
-SITE_URL=https://ENDERECO-DO-SITE/ VPS=root@179.236.232.166 VPS_KEY=~/.ssh/hpn_deploy bash tools/deploy.sh             # publica (com login)
+SITE_URL=https://ash-2026.medscapegrupo.com/ VPS=root@179.236.232.166 VPS_KEY=~/.ssh/hpn_deploy bash tools/deploy.sh --dry-run   # simula
+SITE_URL=https://ash-2026.medscapegrupo.com/ VPS=root@179.236.232.166 VPS_KEY=~/.ssh/hpn_deploy bash tools/deploy.sh             # publica (com login)
 BUILD=build SITE_URL=... VPS=... bash tools/deploy.sh                                                                           # publica sem login
 ```
 

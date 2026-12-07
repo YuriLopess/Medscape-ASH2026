@@ -145,7 +145,7 @@ const associatesBase = [];
 // (lista de parágrafos) ou, por estudo, em highlights.js.
 const textsBase = [];
 
-// Apoiadores (seção no fim da Home e avisos obrigatórios). Sem itens, a seção some e o rodapé sai sem a frase de apoio.
+// Apoiadores (avisos obrigatórios: rodapé, "Sobre o vídeo"). Sem itens, o rodapé sai sem a frase de apoio.
 export const supporters = [
   { name: SPONSOR, logo: partnerLogo, logoHeight: 52, pharma: true },
   // pharma: true → empresa patrocinadora; só essas entram nos avisos obrigatórios (topo, rodapé, cards)
