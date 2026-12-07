@@ -24,9 +24,9 @@ export default {
 
   // Textos do banner: provisórios, aguardando aprovação
   event: {
-    tagline: 'Hematology • Expert analysis', // linha de rodapé do banner, ao lado da cidade (provisório)
-    title: ['Advances in hematology,', 'as read by experts'],
-    lead: 'Video analysis of the key studies and advances presented at the congress, with a focus on what may change clinical practice.',
+    tagline: 'Hematologic oncology • Expert analysis', // linha de rodapé do banner, ao lado da cidade (provisório)
+    title: ['What could the new data in hematologic', 'oncology mean for clinical practice?'],
+    lead: `Brazilian experts analyze selected ${EVENT_NAME} studies in chronic lymphocytic leukemia, follicular lymphoma and diffuse large B-cell lymphoma.`,
     heroAlt: '',
   },
 
@@ -57,14 +57,31 @@ export default {
 
   // Especialistas dos vídeos, pelo id do cadastro em content.js → people:
   // { 'nome-sobrenome': { specialty: 'Hematologia', role: 'Cargo e instituição', bio: 'Minicurrículo.', coi: 'Conflitos declarados.' } }
-  people: {},
+  people: {
+    'talita-silveira': {
+      specialty: 'Hematology and Hemotherapy, focused on hematologic oncology',
+      role: 'Attending physician at the Hematologic Neoplasms Reference Center, A.C.Camargo Cancer Center',
+      bio: 'Physician graduated from the Santa Casa de São Paulo School of Medical Sciences, with specialization in Hematology and Hemotherapy. She holds a master\'s degree and a PhD in Health Sciences and completed a postdoctoral fellowship at A.C.Camargo Cancer Center. She is a professor at the Hospital Israelita Albert Einstein School of Medical Sciences and heads the Hodgkin lymphoma and chronic lymphocytic leukemia outpatient clinic at Santa Casa de Misericórdia de São Paulo. She has coauthored studies on chronic lymphocytic leukemia and lymphomas.',
+      coi: 'Pending confirmation by the specialist.',
+    },
+  },
 
   // Título e texto de apoio de cada vídeo: { id: ['Título', 'Texto de apoio.'] }. Provisórios até a lista final.
+  // "About the video" for each video, once approved (no entry: the default page.aboutIntro text)
+  about: {
+    'video-1': [
+      'In this video from the ASH 2026 coverage, Dr. Talita Máira Bueno da Silveira discusses selected studies on relapsed or refractory chronic lymphocytic leukemia (CLL). The analysis covers data on bispecific antibodies and combinations with targeted therapies, including fixed-duration regimens, and discusses what this evidence may add to the choice of the next line of treatment.',
+    ],
+    'pos-ash': [
+      'After ASH 2026, Brazilian experts meet to discuss selected studies from the congress in hematologic oncology. The conversation brings together different perspectives on how to interpret the results, which data may inform decisions in clinical practice, and which questions remain open.',
+    ],
+  },
+
   content: {
-    'video-1': ['Video title 1', 'Supporting text to be confirmed.'],
-    'video-2': ['Video title 2', 'Supporting text to be confirmed.'],
-    'video-3': ['Video title 3', 'Supporting text to be confirmed.'],
-    'video-4': ['Video title 4', 'Supporting text to be confirmed.'],
+    'video-1': ['CLL: new therapies and sequencing', 'What can the new strategies under study add to treatment decisions in relapsed or refractory CLL?'],
+    'video-2': ['Follicular lymphoma: new first-line strategies', 'What do studies of bispecific antibodies show about their use in the first line?'],
+    'video-3': ['CLL: continuous therapy and long-term follow-up', 'What do long-term data and studies in older or frail patients add to the discussion on continuous therapy?'],
+    'video-4': ['DLBCL: from first line to relapse', 'New first-line combinations and what is known about bispecifics in relapsed or refractory disease.'],
     'pos-ash': ['Video title', ''],
   },
 
@@ -121,7 +138,7 @@ export default {
     mainNav: 'Main',
     language: 'Language',
 
-    exploreCoverage: `Follow ${EVENT_NAME}`,
+    exploreCoverage: 'See the highlights',
     videosCount: (n) => `${n} coverage videos`,
     atYourPace: 'Explore at your own pace.',
     seeAll: 'See all',
@@ -144,7 +161,7 @@ export default {
 
     featuredTitle: 'Coverage highlights',
     featuredSub: `Video analysis, straight from ${EVENT_NAME}`,
-    featuredLead: 'Video analyses with experts, published during the congress.',
+    featuredLead: `Brazilian experts analyze selected ${EVENT_NAME} studies in CLL and lymphomas.`,
     watchNow: 'Watch',
     featuredLabel: 'Highlights',
     goToVideo: 'Go to video',
@@ -269,12 +286,12 @@ export default {
       `The medical opinions, analyses, and recommendations presented in this video are the sole responsibility of the respective experts and do not necessarily reflect the position of Medscape, its publishers, advisers, or ${sponsor}.`,
       'The content is exclusively scientific and educational and does not replace individualized clinical assessment or the professional judgment of the treating physician.',
     ],
-    speakersTitle: 'Participating experts',
+    speakersTitle: (n) => (n === 1 ? 'Participating expert' : 'Participating experts'),
     bio: 'Short biography',
     coi: 'Conflicts of interest',
     postTitle: (name) => `Post-${name}`,
-    postSoon: 'Content available after the congress.',
-    postSoonNote: (name, end) => `The post-congress analysis will be published here after ${name} ends${end ? ` on ${end}` : ''}.`,
+    postSoon: `Coming soon. The post-congress analysis will be available here after ${EVENT_NAME} ends.`,
+    postSoonNote: (name, end) => (end ? `Expected after ${end}.` : `Expected after ${name} ends.`),
     videoKicker: 'Coverage video',
     textKicker: 'Coverage news',
     synthesisKicker: 'Final synthesis',
@@ -308,7 +325,9 @@ export default {
     related: 'Keep exploring',
     relatedSub: (name) => `More videos and analysis from the ${name} coverage.`,
     notFound: 'Content not found',
-    notFoundText: 'The link may be incomplete, or the content has not been published yet.',
+    notFoundText: 'This address does not exist. Check the link or go back to the coverage.',
+    devTitle: 'Content in development',
+    devText: `This content will soon be available in the ${EVENT_NAME} coverage.`,
     notFoundBack: 'Back to coverage',
     notFoundSearch: 'Search the coverage',
     notFoundAreas: 'Or choose a therapeutic area',

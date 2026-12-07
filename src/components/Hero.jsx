@@ -1,4 +1,4 @@
-import { ArrowRight, Pin } from './Icons.jsx';
+import { ArrowRight } from './Icons.jsx';
 import Disclosure from './Disclosure.jsx';
 import { Media } from './Media.jsx';
 import { useContent } from '../i18n.jsx';
@@ -46,23 +46,20 @@ export default function Hero() {
           <div className="front-text">
             <p className="front-event">{event.name}</p>
             {/* Edição sem data confirmada (data/edition.js): a linha não aparece */}
-            {event.dates && (
-              <p className="front-dates"><span>{event.dates}</span> <i aria-hidden="true">•</i> <span>{event.city}</span></p>
+            {event.dates && <p className="front-dates">{event.dates}</p>}
+            {/* Cidade e tema logo abaixo da data (revisão de 07/12/2026: a cidade aparecia duas vezes) */}
+            {(event.city || event.tagline) && (
+              <p className="front-place">
+                {event.city && <span>{event.city}</span>}
+                {event.city && event.tagline && <i className="front-place-sep" aria-hidden="true" />}
+                {event.tagline && <span>{event.tagline}</span>}
+              </p>
             )}
             <h1 id="front-title" className="front-title">
               <span>{event.title[0]}</span> <span>{event.title[1]}</span>
             </h1>
             <p className="front-lead">{event.lead}</p>
             <a className="btn btn--light" href="#destaques">{ui.exploreCoverage} <ArrowRight /></a>
-            <p className="front-meta">
-              {event.city && (
-                <>
-                  <span className="front-meta-city"><Pin aria-hidden="true" /> {event.city}</span>
-                  <span className="front-meta-divider" aria-hidden="true" />
-                </>
-              )}
-              <span>{event.tagline}</span>
-            </p>
           </div>
         </div>
     </section>

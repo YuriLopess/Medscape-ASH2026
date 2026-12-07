@@ -23,8 +23,8 @@ const kickers = { 2026: '12 a 15 de dezembro de 2026 • New Orleans, Louisiana'
 const brand = {
   partner: 'AstraZeneca',
   kicker: kickers[EDITION] ? `${EVENT_NAME} • ${kickers[EDITION]}` : EVENT_NAME,
-  title: ['Os avanços da hematologia', 'na leitura de especialistas'],
-  lead: 'Vídeos com análises dos principais estudos e avanços apresentados no congresso, com foco no que pode mudar a prática clínica.',
+  title: ['Destaques em', 'onco-hematologia'],
+  lead: 'Especialistas brasileiros analisam estudos selecionados em leucemia linfocítica crônica, linfoma folicular e linfoma difuso de grandes células B.',
 };
 
 // Foto do banner da Home: só aparece quando existir e tiver passado por scripts/gerar-variantes.py
@@ -32,11 +32,11 @@ const heroWidths = variants['images/hero.jpg'];
 const heroSrcSet = (ext) =>
   heroWidths.map((w, i) => `/images/hero${i === heroWidths.length - 1 ? '' : `-${w}`}.${ext} ${w}w`).join(', ');
 
-/** O que o cadastro libera (lista do painel lateral). */
+/** O que a cobertura traz (lista do painel lateral). */
 const highlights = [
-  `Vídeos com análises de especialistas sobre o ${EVENT_NAME}`,
-  'Transcrição completa de cada vídeo, com download em PDF',
-  'Conteúdo Pós-ASH, disponível após o congresso',
+  'Vídeos com análises dos estudos apresentados no congresso',
+  'Transcrições dos vídeos para download em PDF',
+  'Discussão pós-ASH com especialistas',
 ];
 
 const initialForm = {
@@ -231,7 +231,7 @@ export default function CadastroPage({ onEnter }) {
 
             <div className="cadastro-hero-foot">
               <p className="cadastro-highlights-label" id="cad-highlights">
-                Com o cadastro, você acessa
+                Na cobertura, você encontrará
               </p>
               <ul className="cadastro-highlights" aria-labelledby="cad-highlights">
                 {highlights.map((h) => (
@@ -258,7 +258,7 @@ export default function CadastroPage({ onEnter }) {
             <p className="cadastro-subtitle">
               {mode === 'entrar'
                 ? 'Use o e-mail e a senha do seu cadastro.'
-                : 'Conteúdo exclusivo para profissionais de saúde. Informe seus dados e seu registro profissional: o acesso é liberado assim que o cadastro é concluído.'}
+                : 'A cobertura é exclusiva para profissionais de saúde. Para acessá-la, preencha seus dados e informe seu registro profissional.'}
             </p>
   
             <form className="cadastro-form" onSubmit={handleSubmit} noValidate>

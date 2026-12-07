@@ -28,8 +28,19 @@
 .front-event { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.2; letter-spacing: .06em; }
 .front-dates i { font-style: normal; }
 .front-dates { margin: 6px 0 0; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+/* Cidade e tema, logo abaixo da data, separados por um fio */
+.front-place { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; margin: 4px 0 0; font-size: 13px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; }
+.front-place-sep { width: 1px; height: 12px; background: rgb(255 255 255 / .5); }
+@media (max-width: 640px) {
+  .front-place { flex-direction: column; align-items: flex-start; gap: 0; margin-top: 2px; font-size: 11.5px; line-height: 1.6; letter-spacing: .08em; }
+  .front-place-sep { display: none; }
+}
 .front-title { margin: 24px 0 18px; font-family: var(--font-heading); font-size: clamp(32px, 2.75vw, 46px); font-weight: 700; line-height: 1.08; letter-spacing: -.01em; color: #fff; text-shadow: 0 2px 22px rgb(2 22 66 / .55); }
 .front-title span { display: block; white-space: nowrap; }
+/* Título em forma de pergunta (revisão de 07/12/2026): texto corrido, em até três linhas equilibradas, sem
+   avançar sobre a foto e a faixa */
+.front-title { max-width: 600px; font-size: clamp(30px, 2.35vw, 40px); text-wrap: balance; }
+.front-title span { display: inline; white-space: normal; }
 .front-lead { max-width: 33em; margin: 0 0 30px; font-size: clamp(15px, 1.15vw, 18px); line-height: 1.55; text-wrap: balance; }
 .front .btn { padding: 14px 26px; border-radius: 5px; color: #054aa7; }
 /* Linha de rodapé do texto, como no ESMO: cidade e lema da cobertura */
@@ -150,7 +161,7 @@
 @media (min-width: 1280px) and (max-width: 1599px) { .front { --photo-left: 30%; } }
 @media (min-width: 1600px) { .front { --photo-left: 34%; } }
 /* O título em espanhol é mais longo: menor, para não encostar nas faixas */
-@media (min-width: 901px) { .front-title:lang(es) { font-size: clamp(30px, 2.45vw, 41px); } }
+@media (min-width: 901px) { .front-title:lang(es) { font-size: clamp(29px, 2.4vw, 40px); } }
 @media (max-width: 1279px) {
   /* Menos espaço: o título avança sobre a foto, então o véu é mais forte e as faixas saem */
   .front { --photo-left: 12%; }

@@ -1471,3 +1471,15 @@ html:has(.hl-reader[open]) { overflow: hidden; }
   .cp .vp-player { margin-inline: calc(8px - var(--gutter)); }
   .cp .cp-player--soon .cp-player-media { aspect-ratio: 3 / 2; }
 }
+
+/* Revisão de 07/12/2026: nome do especialista entre o título e a pergunta (cards da Home, "Continue explorando" e
+   abertura da página de vídeo) */
+.fv-expert { font-size: 14px; font-weight: 600; line-height: 1.35; color: var(--kind); }
+.fv-feature .fv-expert { font-size: 15.5px; color: rgb(255 255 255 / .95); }
+.fv .fv-row-text, .cp-more .cp-more-text { -webkit-line-clamp: 3; } /* as perguntas dos vídeos são mais longas */
+.cp .cp-byline--expert { margin: 2px 0 10px; font-size: 17px; font-weight: 600; color: var(--ink); }
+@media (max-width: 640px) {
+  .fv-expert { font-size: 13px; }
+  .fv-feature .fv-expert { font-size: 14px; }
+  .cp .cp-byline--expert { font-size: 15px; }
+}

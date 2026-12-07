@@ -110,25 +110,28 @@ function Speaker({ speaker }) {
 }
 
 /*
-  "Sobre o vídeo", logo abaixo do player: introdução, declaração de conflitos de interesse e os especialistas, na
-  ordem do texto aprovado.
+  "Sobre o vídeo", logo abaixo do player: o texto do vídeo (locales → about[id]; sem ele, o texto padrão) e a ficha de
+  cada especialista. Os conflitos de interesse aparecem só na ficha (revisão de 07/12/2026: antes havia também uma
+  declaração geral, e o assunto aparecia duas vezes).
 */
 export function About({ item }) {
   const { event, page, partner } = useContent();
   const sponsor = item.sponsor ?? partner.name;
-  // Vídeo ainda não publicado e sem especialistas: mostra o modelo da ficha. Publicado, nunca aparece nome provisório.
-  const speakers = item.speakers.length > 0 ? item.speakers : item.upcoming ? [page.placeholderSpeaker] : [];
+  const model = page.placeholderSpeaker;
+  // Vídeo ainda não publicado: o que falta na ficha aparece como modelo, entre colchetes; sem nenhum especialista
+  // informado, fichas-modelo (item.placeholders, uma por padrão; três no Pós-ASH). Publicado, nada provisório aparece.
+  const speakers = item.speakers.length > 0
+    ? item.speakers.map((s) => (item.upcoming ? { ...model, placeholder: false, ...s } : s))
+    : item.upcoming ? Array.from({ length: item.placeholders ?? 1 }, () => model) : [];
   return (
     <section className="ab" aria-labelledby="ab-title">
       <h2 id="ab-title" className="vt-title">{page.about}</h2>
-      {page.aboutIntro(event.name, sponsor).map((p) => <p key={p}>{p}</p>)}
-      <h3 className="ab-title">{page.coiTitle}</h3>
-      {page.coiText(sponsor).map((p) => <p key={p}>{p}</p>)}
+      {(item.about ?? page.aboutIntro(event.name, sponsor)).map((p) => <p key={p}>{p}</p>)}
       {speakers.length > 0 && (
         <>
-          <h3 className="ab-title">{page.speakersTitle}</h3>
+          <h3 className="ab-title">{page.speakersTitle(speakers.length)}</h3>
           <ul className="sk-list">
-            {speakers.map((s) => <Speaker key={s.name} speaker={s} />)}
+            {speakers.map((s, i) => <Speaker key={`${s.name}-${i}`} speaker={s} />)}
           </ul>
         </>
       )}

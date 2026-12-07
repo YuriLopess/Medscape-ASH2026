@@ -32,6 +32,7 @@ function Feature({ item }) {
         {!item.upcoming && <span className="fv-play fv-play--large" aria-hidden="true"><Play /></span>}
         <span className="fv-feature-body">
           <span className="fv-feature-title">{item.title}</span>
+          {item.expert && <span className="fv-expert">{item.expert}</span>}
           {item.description && <span className="fv-feature-text">{item.description}</span>}
           <Meta item={item} />
         </span>
@@ -49,6 +50,7 @@ function Row({ item, index }) {
         </Media>
         <span className="fv-row-body">
           <span className="fv-row-title">{item.title}</span>
+          {item.expert && <span className="fv-expert">{item.expert}</span>}
           {item.description && <span className="fv-row-text">{item.description}</span>}
           <Meta item={item} />
         </span>

@@ -56,6 +56,8 @@ const ART_SIZES = '(max-width: 900px) 100vw, 1100px';
 export default function ContentPage({ item, heading }) {
   const { event, page, relatedContent, ui } = useContent();
   if (!item) return <NotFound />;
+  // Conteúdo previsto, ainda sem página (content.js → inDevelopment): "Conteúdo em desenvolvimento", não o 404
+  if (item.inDevelopment) return <NotFound variant="dev" />;
 
   const isPost = item.topic === POST;
   const related = isPost ? [] : relatedContent(item);
@@ -77,24 +79,13 @@ export default function ContentPage({ item, heading }) {
           <Disclosure />
           <div className="cp-hero-text">
             <Breadcrumb topic={item.topic} />
-            {/* Conteúdo patrocinado: aviso com a logo da empresa acima do título (handoff, pág. 10) */}
-            {item.sponsorInfo && (
-              <div className="cp-disclosure">
-                <span className="cp-disclosure-label">{page.sponsoredBy}</span>
-                {item.sponsorInfo.logo ? (
-                  <img
-                    className="cp-disclosure-logo"
-                    src={item.sponsorInfo.logo}
-                    alt={item.sponsorInfo.name}
-                    style={{ '--logo-h': `${Math.round((item.sponsorInfo.logoHeight ?? 48) * 0.6)}px` }}
-                  />
-                ) : (
-                  <strong>{item.sponsorInfo.name}</strong>
-                )}
-              </div>
-            )}
+            {/* Sem o selo "Conteúdo patrocinado por": o topo já traz "Desenvolvido pela Medscape a pedido da AstraZeneca" e a
+                logo da AstraZeneca (revisão de 07/12/2026) */}
             <h1 className="cp-title">{heading ?? item.title}</h1>
-            <p className="cp-byline">{item.dateLabel ? page.byline(event.name, item.dateLabel) : ui.coverageOf(event.name)}</p>
+            {/* Título, especialista e a pergunta do vídeo, nessa ordem; sem especialista (Pós-ASH), a linha da cobertura */}
+            <p className={`cp-byline${item.expert ? ' cp-byline--expert' : ''}`}>
+              {item.expert || (item.dateLabel ? page.byline(event.name, item.dateLabel) : ui.coverageOf(event.name))}
+            </p>
             {/* No Pós-ASH ainda sem vídeo, a frase do briefing ("Conteúdo disponível após o congresso.") é o texto de apoio,
                 no mesmo formato das páginas de vídeo */}
             {summary && <p className="cp-summary">{summary}</p>}
@@ -165,6 +156,7 @@ export default function ContentPage({ item, heading }) {
                     </Media>
                     <span className="cp-more-body">
                       <span className="cp-more-title">{r.title}</span>
+                      {r.expert && <span className="fv-expert">{r.expert}</span>}
                       {r.description && <span className="cp-more-text">{r.description}</span>}
                       <Meta item={r} />
                     </span>

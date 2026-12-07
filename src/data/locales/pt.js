@@ -24,9 +24,9 @@ export default {
 
   // Textos do banner: provisórios, aguardando aprovação
   event: {
-    tagline: 'Hematologia • Análise de especialistas', // linha de rodapé do banner, ao lado da cidade (provisório)
-    title: ['Os avanços da hematologia', 'na leitura de especialistas'],
-    lead: 'Vídeos com análises dos principais estudos e avanços apresentados no congresso, com foco no que pode mudar a prática clínica.',
+    tagline: 'Onco-hematologia • Análise de especialistas', // linha de rodapé do banner, ao lado da cidade (provisório)
+    title: ['O que os novos dados em onco-hematologia', 'podem representar para a prática clínica?'],
+    lead: `Especialistas brasileiros analisam estudos selecionados do ${EVENT_NAME} em leucemia linfocítica crônica, linfoma folicular e linfoma difuso de grandes células B.`,
     heroAlt: '',
   },
 
@@ -57,14 +57,31 @@ export default {
 
   // Especialistas dos vídeos, pelo id do cadastro em content.js → people:
   // { 'nome-sobrenome': { specialty: 'Hematologia', role: 'Cargo e instituição', bio: 'Minicurrículo.', coi: 'Conflitos declarados.' } }
-  people: {},
+  people: {
+    'talita-silveira': {
+      specialty: 'Hematologia e Hemoterapia, com foco em onco-hematologia',
+      role: 'Médica assistente no Centro de Referência de Neoplasias Hematológicas do A.C.Camargo Cancer Center',
+      bio: 'Médica formada pela Faculdade de Ciências Médicas da Santa Casa de São Paulo, com especialização em Hematologia e Hemoterapia. É mestre e doutora em Ciências da Saúde e realizou pós-doutorado no A.C.Camargo Cancer Center. É professora da Faculdade de Ciências Médicas do Hospital Israelita Albert Einstein e responsável pelo ambulatório de linfoma de Hodgkin e leucemia linfocítica crônica na Santa Casa de Misericórdia de São Paulo. É coautora de estudos sobre leucemia linfocítica crônica e linfomas.',
+      coi: 'Pendente de confirmação pela especialista.',
+    },
+  },
 
   // Título e texto de apoio de cada vídeo: { id: ['Título', 'Texto de apoio.'] }. Provisórios até a lista final.
+  // "Sobre o vídeo" de cada vídeo, quando aprovado (sem entrada, vale o texto padrão de page.aboutIntro)
+  about: {
+    'video-1': [
+      'Neste vídeo da cobertura do ASH 2026, a Dra. Talita Máira Bueno da Silveira comenta estudos selecionados sobre leucemia linfocítica crônica (LLC) recidivada ou refratária. A análise aborda dados sobre anticorpos biespecíficos e combinações com terapias-alvo, incluindo esquemas de duração limitada, e discute o que essas evidências podem acrescentar à escolha da próxima linha de tratamento.',
+    ],
+    'pos-ash': [
+      'Após o ASH 2026, especialistas brasileiros se reúnem para discutir estudos selecionados do congresso em onco-hematologia. A conversa reúne diferentes perspectivas sobre como interpretar os resultados, quais dados podem informar decisões na prática clínica e quais perguntas seguem em aberto.',
+    ],
+  },
+
   content: {
-    'video-1': ['Título do vídeo 1', 'Texto de apoio do vídeo a confirmar.'],
-    'video-2': ['Título do vídeo 2', 'Texto de apoio do vídeo a confirmar.'],
-    'video-3': ['Título do vídeo 3', 'Texto de apoio do vídeo a confirmar.'],
-    'video-4': ['Título do vídeo 4', 'Texto de apoio do vídeo a confirmar.'],
+    'video-1': ['LLC: novas terapias e sequenciamento', 'O que as novas estratégias em estudo podem acrescentar às decisões de tratamento na LLC recidivada ou refratária?'],
+    'video-2': ['Linfoma folicular: novas estratégias em primeira linha', 'O que os estudos com anticorpos biespecíficos mostram sobre seu uso em primeira linha?'],
+    'video-3': ['LLC: terapia contínua e seguimento de longo prazo', 'O que os dados de longo prazo e os estudos em pacientes idosos ou frágeis acrescentam à discussão sobre a terapia contínua?'],
+    'video-4': ['LDGCB: da primeira linha à recaída', 'Novas combinações em primeira linha e o que se sabe sobre os biespecíficos na doença recidivada ou refratária.'],
     'pos-ash': ['Título do vídeo', ''],
   },
 
@@ -124,7 +141,7 @@ export default {
     mainNav: 'Principal',
     language: 'Idioma',
 
-    exploreCoverage: `Acompanhar o ${EVENT_NAME}`,
+    exploreCoverage: 'Confira os destaques',
     videosCount: (n) => `${n} vídeos de cobertura`,
     atYourPace: 'Explore no seu ritmo.',
     seeAll: 'Ver todos',
@@ -147,7 +164,7 @@ export default {
 
     featuredTitle: 'Destaques da cobertura',
     featuredSub: `Análises em vídeo, diretamente do ${EVENT_NAME}`,
-    featuredLead: 'Análises em vídeo com especialistas, publicadas durante o congresso.',
+    featuredLead: `Especialistas brasileiros analisam estudos selecionados do ${EVENT_NAME} em LLC e linfomas.`,
     watchNow: 'Assistir',
     featuredLabel: 'Destaques',
     goToVideo: 'Ir para o vídeo',
@@ -272,12 +289,12 @@ export default {
       `As opiniões, análises e recomendações médicas apresentadas neste vídeo são de responsabilidade exclusiva dos respectivos especialistas e não refletem necessariamente o posicionamento da Medscape, de seus editores, consultores ou da ${sponsor}.`,
       'O conteúdo possui caráter exclusivamente científico e educacional e não substitui a avaliação clínica individualizada ou o julgamento profissional do médico assistente.',
     ],
-    speakersTitle: 'Especialistas participantes',
+    speakersTitle: (n) => (n === 1 ? 'Especialista participante' : 'Especialistas participantes'),
     bio: 'Minicurrículo',
     coi: 'Conflitos de interesse',
     postTitle: (name) => `Pós-${name}`,
-    postSoon: 'Conteúdo disponível após o congresso.',
-    postSoonNote: (name, end) => `A análise pós-congresso será publicada aqui depois do encerramento do ${name}${end ? `, em ${end}` : ''}.`,
+    postSoon: `Em breve. A análise pós-congresso estará disponível aqui após o encerramento do ${EVENT_NAME}.`,
+    postSoonNote: (name, end) => (end ? `Publicação prevista após ${end}.` : `Publicação prevista após o encerramento do ${name}.`),
     videoKicker: 'Vídeo da cobertura',
     textKicker: 'Notícia da cobertura',
     synthesisKicker: 'Síntese final',
@@ -311,7 +328,10 @@ export default {
     related: 'Continue explorando',
     relatedSub: (name) => `Outros vídeos e análises da cobertura do ${name}.`,
     notFound: 'Conteúdo não encontrado',
-    notFoundText: 'O link pode estar incompleto ou o conteúdo ainda não foi publicado.',
+    notFoundText: 'Este endereço não existe. Confira o link ou volte para a cobertura.',
+    // Conteúdo previsto, ainda sem página (content.js → inDevelopment)
+    devTitle: 'Conteúdo em desenvolvimento',
+    devText: `Em breve, este conteúdo estará disponível na cobertura do ${EVENT_NAME}.`,
     notFoundBack: 'Voltar para a cobertura',
     notFoundSearch: 'Buscar na cobertura',
     notFoundAreas: 'Ou escolha uma área terapêutica',

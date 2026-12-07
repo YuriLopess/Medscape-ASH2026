@@ -49,7 +49,12 @@ const topicCovers = {};
   Fotos em public/images/comite/ (comitê da área) e public/images/especialistas/ (demais).
   Ex.: { id: 'nome-sobrenome', photo: 'images/comite/nome-sobrenome.jpg?v=1', names: ['Dra. Nome Sobrenome'] }
 */
-const people = [];
+const people = [
+  { id: 'talita-silveira', names: ['Dra. Talita Máira Bueno da Silveira'] },
+  { id: 'renata-stanzione', names: ['Dra. Renata Leati Stanzione'] },
+  { id: 'thais-fischer', names: ['Dra. Thaís Rodrigues da Cunha Fischer'] },
+  { id: 'guilherme-perini', names: ['Dr. Guilherme Fleury Perini'] },
+];
 const personByName = new Map(people.flatMap((p) => p.names.map((n) => [n, p])));
 
 // Comitê científico de cada área: aparece ao lado do conteúdo principal na página da área. Fotos: salvar em
@@ -102,10 +107,20 @@ export const SYNTHESIS = 'sintese-final';
       image: 'images/videos/video-1.jpg', videoSrc: 'videos/video-1.mp4',
       speakers: [{ name: 'Dra. Nome Sobrenome' }] }
   Especialistas: foto em people (acima); especialidade, cargo, minicurrículo e conflitos em locales → people[id].
+  inDevelopment: true → o conteúdo está previsto mas a página ainda não abre: quem chega pelo link vê "Conteúdo em
+  desenvolvimento" (o 404 fica para endereços que não existem).
   Depois de adicionar ou trocar fotos, rode: python scripts/gerar-variantes.py
 */
 // Ponto da capa que o recorte dos cards menores preserva
 const COVER_FOCUS = { 2: '72% 50%', 3: '40% 50%' };
+// Especialista de cada vídeo (revisão de 07/12/2026; dados ainda em validação). Cargo, minicurrículo e conflitos em
+// locales/<idioma>.js → people[id], pelo cadastro acima.
+const SPEAKERS = {
+  1: 'Dra. Talita Máira Bueno da Silveira',
+  2: 'Dra. Renata Leati Stanzione',
+  3: 'Dra. Thaís Rodrigues da Cunha Fischer',
+  4: 'Dr. Guilherme Fleury Perini',
+};
 const featuredBase = [1, 2, 3, 4].map((n) => ({
   id: `video-${n}`,
   topic: VIDEOS,
@@ -113,10 +128,12 @@ const featuredBase = [1, 2, 3, 4].map((n) => ({
   sponsor: SPONSOR,
   image: ifReady(`images/videos/video-${n}.jpg`),
   focus: COVER_FOCUS[n],
+  speakers: [{ name: SPEAKERS[n] }],
 }));
 
 // Vídeo da página Pós-ASH (#/pos-ash): mesma estrutura; fica fora da Home e dos relacionados
-const postBase = { id: POST, topic: POST, sponsor: SPONSOR, image: ifReady('images/videos/pos-ash.jpg') };
+// placeholders: quantas fichas de especialista aparecem enquanto os nomes não chegam (três, aguardando a AstraZeneca)
+const postBase = { id: POST, topic: POST, sponsor: SPONSOR, image: ifReady('images/videos/pos-ash.jpg'), placeholders: 3 };
 
 // Vídeos finais. O "tema" na URL é a própria Síntese final.
 const finalBase = [];
@@ -225,6 +242,9 @@ export function buildContent(lang) {
   const shortDate = (iso) =>
     shortFormat.formatToParts(new Date(`${iso}T00:00:00Z`)).filter((p) => p.type === 'day' || p.type === 'month').map((p) => p.value.replace('.', '')).join(' ');
 
+  // Nome do especialista no idioma: em inglês, "Dra." vira "Dr."
+  const displayName = (name) => (L.code === 'en' ? name.replace(/^Dra?\.\s/, 'Dr. ') : name);
+
   const prepare = (item, type) => {
     const [title, description, localText] = L.content[item.id] ?? [item.id, ''];
     // Highlights por estudo (highlights.js, em português) ou parágrafos simples por idioma
@@ -242,6 +262,10 @@ export function buildContent(lang) {
       dateLabel: item.date ? formatDate(item.date) : null,
       shortDate: item.date ? shortDate(item.date) : null,
       transcript: transcripts[item.id] ?? null,
+      // Especialistas na linha de baixo do título (cards e abertura da página): "Dra. Nome Sobrenome"
+      expert: (item.speakers ?? []).map((s) => displayName(s.name)).join(', '),
+      // "Sobre o vídeo" próprio do vídeo, quando aprovado (locales → about[id]); sem ele, o texto padrão
+      about: L.about?.[item.id] ?? null,
       // Texto completo da notícia (lista de parágrafos), quando já publicado
       text,
       sections,
@@ -332,7 +356,7 @@ export function buildContent(lang) {
       // Foto e cargo vêm do cadastro de especialistas, pelo nome
       speakers: (item.speakers ?? []).map((s) => {
         const p = personByName.get(s.name);
-        return p ? { photo: p.photo, ...personInfo(p), ...s } : s;
+        return { ...(p ? { photo: p.photo, ...personInfo(p) } : null), ...s, name: displayName(s.name) };
       }),
     };
   }

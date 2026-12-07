@@ -31,6 +31,12 @@ cobertura e os componentes delas foram removidos; parte dos estilos e textos del
 - `src/data/content.js`: os 4 vídeos (`featuredBase`), o do Pós-ASH (`postBase`), fotos dos especialistas (`people`),
   apoiador e logo (`SPONSOR`, `partnerLogo`). Um vídeo sem `videoSrc` aparece como "Em breve". Não há player externo
   (Vimeo etc.): o vídeo é arquivo do próprio site.
+- Especialistas de cada vídeo: `SPEAKERS` em `content.js` (nome) e `locales/<idioma>.js` → `people` (especialidade, cargo,
+  minicurrículo, conflitos). Enquanto o vídeo está "Em breve", o que falta na ficha aparece como modelo entre colchetes.
+  O Pós-ASH mostra três fichas-modelo (`placeholders: 3`) até os nomes chegarem.
+- "Sobre o vídeo" próprio de cada vídeo: `locales/<idioma>.js` → `about[id]` (sem entrada, vale o texto padrão).
+- Conteúdo previsto que ainda não deve abrir: `inDevelopment: true` no item, em `content.js`. Quem chega pelo link vê
+  "Conteúdo em desenvolvimento"; o 404 ("Conteúdo não encontrado") fica para endereços que não existem.
 - `src/data/transcripts.js`: transcrição de cada vídeo. O PDF é gerado no navegador a partir dela; para baixar um PDF já
   aprovado, use `transcriptPdf` no vídeo.
 - `src/data/locales/{pt,en,es}.js`: títulos dos vídeos (`content`), especialistas (`people`: especialidade, cargo,
