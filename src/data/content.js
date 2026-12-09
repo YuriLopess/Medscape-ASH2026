@@ -49,11 +49,12 @@ const topicCovers = {};
   Fotos em public/images/comite/ (comitê da área) e public/images/especialistas/ (demais).
   Ex.: { id: 'nome-sobrenome', photo: 'images/comite/nome-sobrenome.jpg?v=1', names: ['Dra. Nome Sobrenome'] }
 */
+// crm: aparece na ficha, abaixo do nome, como veio no documento dos especialistas (08/12/2026)
 const people = [
-  { id: 'talita-silveira', names: ['Dra. Talita Máira Bueno da Silveira'] },
-  { id: 'renata-stanzione', names: ['Dra. Renata Leati Stanzione'] },
-  { id: 'thais-fischer', names: ['Dra. Thaís Rodrigues da Cunha Fischer'] },
-  { id: 'guilherme-perini', names: ['Dr. Guilherme Fleury Perini'] },
+  { id: 'talita-silveira', crm: 'CRM-SP 113.065', names: ['Dra. Talita Máira Bueno da Silveira'] },
+  { id: 'renata-stanzione', crm: 'CRM-SP 157.091', names: ['Dra. Renata Leati Stanzione'] },
+  { id: 'thais-fischer', crm: 'CRM 152.164', photo: 'images/especialistas/thais-fischer.jpg?v=1', names: ['Dra. Thaís Rodrigues da Cunha Fischer'] },
+  { id: 'guilherme-perini', crm: 'CRM-SP 114.634', photo: 'images/especialistas/guilherme-perini.jpg?v=1', names: ['Dr. Guilherme Fleury Perini'] },
 ];
 const personByName = new Map(people.flatMap((p) => p.names.map((n) => [n, p])));
 
@@ -356,7 +357,7 @@ export function buildContent(lang) {
       // Foto e cargo vêm do cadastro de especialistas, pelo nome
       speakers: (item.speakers ?? []).map((s) => {
         const p = personByName.get(s.name);
-        return { ...(p ? { photo: p.photo, ...personInfo(p) } : null), ...s, name: displayName(s.name) };
+        return { ...(p ? { photo: p.photo, crm: p.crm, ...personInfo(p) } : null), ...s, name: displayName(s.name) };
       }),
     };
   }

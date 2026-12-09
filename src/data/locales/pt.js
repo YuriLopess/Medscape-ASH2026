@@ -62,7 +62,25 @@ export default {
       specialty: 'Hematologia e Hemoterapia, com foco em onco-hematologia',
       role: 'Médica assistente no Centro de Referência de Neoplasias Hematológicas do A.C.Camargo Cancer Center',
       bio: 'Médica formada pela Faculdade de Ciências Médicas da Santa Casa de São Paulo, com especialização em Hematologia e Hemoterapia. É mestre e doutora em Ciências da Saúde e realizou pós-doutorado no A.C.Camargo Cancer Center. É professora da Faculdade de Ciências Médicas do Hospital Israelita Albert Einstein e responsável pelo ambulatório de linfoma de Hodgkin e leucemia linfocítica crônica na Santa Casa de Misericórdia de São Paulo. É coautora de estudos sobre leucemia linfocítica crônica e linfomas.',
-      coi: 'Pendente de confirmação pela especialista.',
+      coi: 'Não possui conflitos de interesse.',
+    },
+    'renata-stanzione': {
+      specialty: 'Hematologia, Transplante de medula óssea e Terapia celular',
+      role: 'Hematologista no Hospital Israelita Albert Einstein',
+      bio: 'Hematologista pela Universidade Federal de São Paulo (UNIFESP). Transplante de Medula Óssea pelo Hospital Israelita Albert Einstein e pós-graduação em Terapia Celular pelo Instituto Israelita de Ensino e Pesquisa Albert Einstein.',
+      coi: 'Não possui conflitos de interesse.',
+    },
+    'thais-fischer': {
+      specialty: 'Hematologia e Hemoterapia, com foco em onco-hematologia',
+      role: 'Médica titular do Departamento de Onco-Hematologia do A.C.Camargo Cancer Center',
+      bio: 'Médica formada pela Universidade do Estado do Pará, com residência em Clínica Médica e em Hematologia e Hemoterapia pela Santa Casa de São Paulo. É mestre em Ciências da Saúde pela Faculdade de Ciências Médicas da Santa Casa de São Paulo e realizou fellowship em Onco-Hematologia no Memorial Sloan Kettering Cancer Center, em Nova York. No A.C.Camargo Cancer Center, atua na coordenação da residência em Hematologia e Hemoterapia e da enfermaria de onco-hematologia. Sua atuação inclui o cuidado de pacientes com linfomas e a participação em pesquisas clínicas multicêntricas.',
+      coi: 'Recebimento de honorários de AstraZeneca, PintPharma, Gilead/Kite, Lilly, Knight e J&J.',
+    },
+    'guilherme-perini': {
+      specialty: 'Hematologia e Hemoterapia, com foco em onco-hematologia',
+      role: 'Diretor do Centro de Excelência em Linfomas e Doenças Histiocitárias do Hospital Israelita Albert Einstein',
+      bio: 'Médico formado pela Universidade Federal de Goiás, com residências em Clínica Médica e em Hematologia e Hemoterapia no Hospital das Clínicas da Faculdade de Medicina de Ribeirão Preto da USP. Possui título de especialista pela Associação Brasileira de Hematologia, Hemoterapia e Terapia Celular (ABHH), formação em linfomas pela European School of Oncology e pela Universidade de Ulm e experiência no Departamento de Linfoma e Mieloma do MD Anderson Cancer Center. Diretor do Centro de Excelência em Linfomas e Doenças Histiocitárias do Einstein Hospital Israelita. Atua na assistência e na pesquisa clínica em linfomas e outras doenças linfoproliferativas e integra o Comitê de Linfomas da ABHH.',
+      coi: 'Vínculos de consultoria e recebimento de honorários de AstraZeneca, AbbVie, BeOne Medicines, MSD e Roche, além de financiamento de pesquisa de Merck & Co.',
     },
   },
 

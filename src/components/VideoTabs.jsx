@@ -84,6 +84,7 @@ function Speaker({ speaker }) {
         )}
         <div className="sk-id">
           <h4 className="sk-name">{speaker.name}</h4>
+          {speaker.crm && <p className="sk-crm">{speaker.crm}</p>}
           {(speaker.specialty || speaker.role) && (
             <p className="sk-role">
               {speaker.specialty && <span className="sk-tag">{speaker.specialty}</span>}

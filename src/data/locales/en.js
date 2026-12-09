@@ -62,7 +62,25 @@ export default {
       specialty: 'Hematology and Hemotherapy, focused on hematologic oncology',
       role: 'Attending physician at the Hematologic Neoplasms Reference Center, A.C.Camargo Cancer Center',
       bio: 'Physician graduated from the Santa Casa de São Paulo School of Medical Sciences, with specialization in Hematology and Hemotherapy. She holds a master\'s degree and a PhD in Health Sciences and completed a postdoctoral fellowship at A.C.Camargo Cancer Center. She is a professor at the Hospital Israelita Albert Einstein School of Medical Sciences and heads the Hodgkin lymphoma and chronic lymphocytic leukemia outpatient clinic at Santa Casa de Misericórdia de São Paulo. She has coauthored studies on chronic lymphocytic leukemia and lymphomas.',
-      coi: 'Pending confirmation by the specialist.',
+      coi: 'No conflicts of interest.',
+    },
+    'renata-stanzione': {
+      specialty: 'Hematology, Bone Marrow Transplantation and Cell Therapy',
+      role: 'Hematologist at Hospital Israelita Albert Einstein',
+      bio: 'Hematologist trained at the Federal University of São Paulo (UNIFESP). Bone Marrow Transplantation training at Hospital Israelita Albert Einstein and postgraduate studies in Cell Therapy at Instituto Israelita de Ensino e Pesquisa Albert Einstein.',
+      coi: 'No conflicts of interest.',
+    },
+    'thais-fischer': {
+      specialty: 'Hematology and Hemotherapy, focused on hematologic oncology',
+      role: 'Senior physician, Department of Hematologic Oncology, A.C.Camargo Cancer Center',
+      bio: 'Physician graduated from the State University of Pará, with residencies in Internal Medicine and in Hematology and Hemotherapy at Santa Casa de São Paulo. She holds a master\'s degree in Health Sciences from the Santa Casa de São Paulo School of Medical Sciences and completed a fellowship in Hematologic Oncology at Memorial Sloan Kettering Cancer Center, in New York. At A.C.Camargo Cancer Center, she coordinates the Hematology and Hemotherapy residency and the hematologic oncology ward. Her work includes caring for patients with lymphomas and taking part in multicenter clinical research.',
+      coi: 'Received fees from AstraZeneca, PintPharma, Gilead/Kite, Lilly, Knight and J&J.',
+    },
+    'guilherme-perini': {
+      specialty: 'Hematology and Hemotherapy, focused on hematologic oncology',
+      role: 'Director of the Center of Excellence in Lymphomas and Histiocytic Disorders, Hospital Israelita Albert Einstein',
+      bio: 'Physician graduated from the Federal University of Goiás, with residencies in Internal Medicine and in Hematology and Hemotherapy at Hospital das Clínicas, Ribeirão Preto Medical School, University of São Paulo (USP). He is board certified by the Brazilian Association of Hematology, Hemotherapy and Cell Therapy (ABHH), trained in lymphomas at the European School of Oncology and Ulm University, and has experience at the Department of Lymphoma and Myeloma of MD Anderson Cancer Center. He directs the Center of Excellence in Lymphomas and Histiocytic Disorders at Hospital Israelita Albert Einstein. He works in patient care and clinical research in lymphomas and other lymphoproliferative disorders and is a member of the ABHH Lymphoma Committee.',
+      coi: 'Consulting relationships and fees from AstraZeneca, AbbVie, BeOne Medicines, MSD and Roche, as well as research funding from Merck & Co.',
     },
   },
 
