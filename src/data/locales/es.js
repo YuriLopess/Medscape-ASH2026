@@ -86,6 +86,15 @@ export default {
     'video-1': [
       'En este video de la cobertura del ASH 2026, la Dra. Talita Máira Bueno da Silveira comenta estudios seleccionados sobre leucemia linfocítica crónica (LLC) recidivante o refractaria. El análisis aborda datos sobre anticuerpos biespecíficos y combinaciones con terapias dirigidas, incluidos esquemas de duración limitada, y discute lo que esta evidencia puede aportar a la elección de la siguiente línea de tratamiento.',
     ],
+    'video-2': [
+      'En este video de la cobertura del ASH 2026, la Dra. Renata Leati Stanzione comenta estudios seleccionados sobre linfoma folicular. El análisis aborda nuevas estrategias en primera línea, incluidos anticuerpos biespecíficos y combinaciones con rituximab, y presenta datos exploratorios de terapia con células CAR-T dirigidas al CD22 en un estudio que incluyó pacientes con linfoma folicular de alto riesgo.',
+    ],
+    'video-3': [
+      'En este video de la cobertura del ASH 2026, la Dra. Thaís Rodrigues da Cunha Fischer analiza datos de seguimiento a largo plazo sobre el tratamiento continuo de primera línea en la leucemia linfocítica crónica (LLC). La discusión reúne resultados de ensayos clínicos y de estudios de vida real, con atención a la calidad de vida informada por pacientes mayores o frágiles y a lo que estos datos aportan a la evaluación de la terapia continua en este grupo.',
+    ],
+    'video-4': [
+      'En este video de la cobertura del ASH 2026, el Dr. Guilherme Fleury Perini comenta estudios seleccionados sobre linfoma difuso de células B grandes (LDCBG). El análisis aborda nuevas combinaciones en primera línea, incluidos datos de seguridad en pacientes mayores o frágiles y una estrategia guiada por ADN tumoral circulante y PET. El especialista también discute datos iniciales con un anticuerpo biespecífico en la enfermedad recidivante o refractaria.',
+    ],
     'pos-ash': [
       'Después del ASH 2026, especialistas brasileños se reúnen para discutir estudios seleccionados del congreso en oncohematología. La conversación reúne diferentes perspectivas sobre cómo interpretar los resultados, qué datos pueden orientar decisiones en la práctica clínica y qué preguntas siguen abiertas.',
     ],

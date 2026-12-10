@@ -90,6 +90,15 @@ export default {
     'video-1': [
       'In this video from the ASH 2026 coverage, Dr. Talita Máira Bueno da Silveira discusses selected studies on relapsed or refractory chronic lymphocytic leukemia (CLL). The analysis covers data on bispecific antibodies and combinations with targeted therapies, including fixed-duration regimens, and discusses what this evidence may add to the choice of the next line of treatment.',
     ],
+    'video-2': [
+      'In this video from the ASH 2026 coverage, Dr. Renata Leati Stanzione discusses selected studies on follicular lymphoma. The analysis covers new first-line strategies, including bispecific antibodies and combinations with rituximab, and presents exploratory data on CD22-directed CAR T-cell therapy from a study that included patients with high-risk follicular lymphoma.',
+    ],
+    'video-3': [
+      'In this video from the ASH 2026 coverage, Dr. Thaís Rodrigues da Cunha Fischer analyzes long-term follow-up data on continuous first-line treatment in chronic lymphocytic leukemia (CLL). The discussion brings together results from clinical trials and real-world studies, with attention to the quality of life reported by older or frail patients and to what these data add to the assessment of continuous therapy in this group.',
+    ],
+    'video-4': [
+      'In this video from the ASH 2026 coverage, Dr. Guilherme Fleury Perini discusses selected studies on diffuse large B-cell lymphoma (DLBCL). The analysis covers new first-line combinations, including safety data in older or frail patients and a strategy guided by circulating tumor DNA and PET. The expert also discusses early data on a bispecific antibody in relapsed or refractory disease.',
+    ],
     'pos-ash': [
       'After ASH 2026, Brazilian experts meet to discuss selected studies from the congress in hematologic oncology. The conversation brings together different perspectives on how to interpret the results, which data may inform decisions in clinical practice, and which questions remain open.',
     ],

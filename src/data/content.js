@@ -51,8 +51,8 @@ const topicCovers = {};
 */
 // crm: aparece na ficha, abaixo do nome, como veio no documento dos especialistas (08/12/2026)
 const people = [
-  { id: 'talita-silveira', crm: 'CRM-SP 113.065', names: ['Dra. Talita Máira Bueno da Silveira'] },
-  { id: 'renata-stanzione', crm: 'CRM-SP 157.091', names: ['Dra. Renata Leati Stanzione'] },
+  { id: 'talita-silveira', crm: 'CRM-SP 113.065', photo: 'images/especialistas/talita-silveira.jpg?v=2', names: ['Dra. Talita Máira Bueno da Silveira'] },
+  { id: 'renata-stanzione', crm: 'CRM-SP 157.091', photo: 'images/especialistas/renata-stanzione.jpg?v=2', names: ['Dra. Renata Leati Stanzione'] },
   { id: 'thais-fischer', crm: 'CRM 152.164', photo: 'images/especialistas/thais-fischer.jpg?v=1', names: ['Dra. Thaís Rodrigues da Cunha Fischer'] },
   { id: 'guilherme-perini', crm: 'CRM-SP 114.634', photo: 'images/especialistas/guilherme-perini.jpg?v=1', names: ['Dr. Guilherme Fleury Perini'] },
 ];

@@ -90,6 +90,15 @@ export default {
     'video-1': [
       'Neste vídeo da cobertura do ASH 2026, a Dra. Talita Máira Bueno da Silveira comenta estudos selecionados sobre leucemia linfocítica crônica (LLC) recidivada ou refratária. A análise aborda dados sobre anticorpos biespecíficos e combinações com terapias-alvo, incluindo esquemas de duração limitada, e discute o que essas evidências podem acrescentar à escolha da próxima linha de tratamento.',
     ],
+    'video-2': [
+      'Neste vídeo da cobertura do ASH 2026, a Dra. Renata Leati Stanzione comenta estudos selecionados sobre linfoma folicular. A análise aborda novas estratégias em primeira linha, incluindo anticorpos biespecíficos e combinações com rituximabe, e apresenta dados exploratórios de terapia com células CAR-T direcionadas ao CD22 em um estudo que incluiu pacientes com linfoma folicular de alto risco.',
+    ],
+    'video-3': [
+      'Neste vídeo da cobertura do ASH 2026, a Dra. Thaís Rodrigues da Cunha Fischer analisa dados de seguimento de longo prazo sobre o tratamento contínuo de primeira linha na leucemia linfocítica crônica (LLC). A discussão reúne resultados de ensaios clínicos e de estudos de vida real, com atenção à qualidade de vida relatada por pacientes idosos ou frágeis e ao que esses dados acrescentam à avaliação da terapia contínua nesse grupo.',
+    ],
+    'video-4': [
+      'Neste vídeo da cobertura do ASH 2026, o Dr. Guilherme Fleury Perini comenta estudos selecionados sobre linfoma difuso de grandes células B (LDGCB). A análise aborda novas combinações em primeira linha, incluindo dados de segurança em pacientes idosos ou frágeis e uma estratégia guiada por DNA tumoral circulante e PET. O especialista também discute dados iniciais com um anticorpo biespecífico na doença recidivada ou refratária.',
+    ],
     'pos-ash': [
       'Após o ASH 2026, especialistas brasileiros se reúnem para discutir estudos selecionados do congresso em onco-hematologia. A conversa reúne diferentes perspectivas sobre como interpretar os resultados, quais dados podem informar decisões na prática clínica e quais perguntas seguem em aberto.',
     ],
